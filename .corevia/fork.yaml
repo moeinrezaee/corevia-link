@@ -1,0 +1,46 @@
+kind: source-fork
+version: 1
+fork:
+  slug: link
+  name: Corevia Link
+  decision: live-fork
+  decision_reason: Corevia Link tracks NetBird releases; Corevia changes are branding plus a small number of registered edits.
+upstream:
+  name: NetBird
+  url: https://github.com/netbirdio/netbird.git
+  default_branch: main
+  track: default-branch
+  licenses: [BSD-3-Clause, AGPL-3.0-only]
+repo:
+  group_path: corevia/fork
+  path: corevia-link
+  local_path: corevia-link
+  visibility: private
+branches:
+  mirror: upstream
+  integration: develop
+  release: main
+  protected: [upstream, main]
+sync:
+  cadence: weekly
+  strategy: merge
+  sync_branch_prefix: sync/
+  max_minutes_per_sync: 60
+  max_conflict_files: 30
+customizations:
+  registry: .corevia/customizations.yaml
+  additive_paths: ['corevia/**', '.corevia/**', 'docs/corevia/**']
+  surgical_max_files: 25
+  commit_prefix: '[corevia]'
+  untouchable_paths: [LICENSE, AUTHORS, 'LICENSES/**', '**/LICENSE', CONTRIBUTOR_LICENSE_AGREEMENT.md]
+publication:
+  github:
+    enabled: true
+    repo: moeinrezaee/corevia-link
+    refs: [release, tags]
+    intake:
+      enabled: true
+      target_branch: develop
+      require_license_agreement: true
+ci:
+  upstream_release_workflows: disabled
